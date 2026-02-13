@@ -17,7 +17,7 @@ using static Stealth.Plugins.Code3Callouts.Util.Audio.AudioDatabase;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Hit and Run", CalloutProbability.Medium)]
+    [CalloutInfo("3.Hit and Run", CalloutProbability.Medium)]
     internal class HitAndRun : CalloutBase
 	{
 
@@ -139,10 +139,6 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 				suspectVehicle.Name = "SuspectVehicle";
 				suspectVehicle.SetRandomColor();
 				DamageVehicle(suspectVehicle);
-
-				if (Common.IsTrafficPolicerRunning()) {
-					TrafficPolicerFunctions.SetVehicleinsuranceStatus(suspectVehicle, false);
-				}
 
 				Vehicles.Add(suspectVehicle);
 
@@ -335,10 +331,6 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 							mUpdate += string.Format("UPDATE: Vehicle was a {0} colored {1}; Partial license {2}.", suspectVeh.PrimaryColorName, suspectVeh.Model.Name, licensePlate);
 						}
 
-						if (Common.IsComputerPlusRunning()) {
-							AddVehicleToCallout(suspectVeh);
-							ComputerPlusFunctions.AddUpdateToCallout(CalloutID, mUpdate);
-						}
 
 						if (fullPlate == true) {
 							Radio.UnitMessage(string.Format("Suspect vehicle is a {0} {1}, License # {2}", suspectVeh.PrimaryColorName, suspectVeh.Model.Name, licensePlate));

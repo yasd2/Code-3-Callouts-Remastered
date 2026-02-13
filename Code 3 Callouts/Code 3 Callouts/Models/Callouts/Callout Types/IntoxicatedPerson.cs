@@ -17,7 +17,7 @@ using System.Linq;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Intoxicated Person", CalloutProbability.Medium)]
+    [CalloutInfo("3.Intoxicated Person", CalloutProbability.Medium)]
     internal class IntoxicatedPerson : CalloutBase
 	{
 

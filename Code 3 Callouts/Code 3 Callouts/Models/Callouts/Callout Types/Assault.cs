@@ -16,7 +16,7 @@ using static Stealth.Plugins.Code3Callouts.Util.Audio.AudioDatabase;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Assault", CalloutProbability.High)]
+    [CalloutInfo("3.Assault", CalloutProbability.High)]
     internal class Assault : CalloutBase
 	{
 

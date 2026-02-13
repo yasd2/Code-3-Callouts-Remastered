@@ -20,7 +20,7 @@ using System.Drawing;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Police Impersonator", CalloutProbability.Medium)]
+    [CalloutInfo("3.Police Impersonator", CalloutProbability.Medium)]
 	internal class PoliceImpersonator : CalloutBase
 	{
 

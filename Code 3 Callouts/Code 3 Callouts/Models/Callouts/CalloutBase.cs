@@ -195,22 +195,6 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts
 			Radio.DispatchCallout(this.ScriptInfo.Name, SpawnPoint, CrimeEnums, ResponseType);
 			CalloutState = CalloutState.Dispatched;
 			base.OnCalloutDisplayed();
-
-			bool mComputerPlusRunning = Common.IsComputerPlusRunning();
-			if (mComputerPlusRunning == true) {
-				CreateCADCallout();
-			}
-		}
-
-		private void CreateCADCallout()
-		{
-			Logger.LogTrivialDebug("ComputerPlus is running");
-
-			ComputerPlus.EResponseType mResponse = ComputerPlus.EResponseType.Code_2;
-			if (this.ResponseType == CallResponseType.Code_3)
-				mResponse = ComputerPlus.EResponseType.Code_3;
-
-			CalloutID = ComputerPlusFunctions.CreateCallout(CalloutMessage, RadioCode.ToString(), SpawnPoint, mResponse, CallDetails, ComputerPlus.ECallStatus.Created);
 		}
 
         public override bool OnCalloutAccepted()
@@ -230,22 +214,7 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts
 				CallDetails = "No Further information Available";
 			}
 
-			if (Common.IsComputerPlusRunning()) {
-				ComputerCallAccepted();
-			} else {
-				Game.DisplayHelp("Download ~b~LSPDFR Computer+ ~w~to view complete details on this call!");
-			}
-
 			return base.OnCalloutAccepted();
-		}
-
-		private void ComputerCallAccepted()
-		{
-			Logger.LogTrivialDebug("Computer+ running!");
-			ComputerPlusFunctions.UpdateCallStatus(CalloutID, ComputerPlus.ECallStatus.Dispatched);
-			ComputerPlusFunctions.UpdateCallStatus(CalloutID, ComputerPlus.ECallStatus.Unit_Responding);
-
-			Game.DisplayHelp("You can view details about the call with ~b~LSPDFR Computer+~w~.");
 		}
 
         public override void OnCalloutNotAccepted()
@@ -272,20 +241,11 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts
 				}
 			}
 
-			if (Common.IsComputerPlusRunning()) {
-				CADAssignToAI();
-				mAssignedToAI = true;
-			}
-
 			base.OnCalloutNotAccepted();
 
 			Radio.AIOfficerResponding();
 		}
 
-		private void CADAssignToAI()
-		{
-			ComputerPlusFunctions.AssignCallToAIUnit(CalloutID);
-		}
 
         public void DisplayObjective()
 		{
@@ -383,14 +343,14 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts
 
 		private void CADAtScene()
 		{
-			ComputerPlusFunctions.UpdateCallStatus(CalloutID, ComputerPlus.ECallStatus.At_Scene);
+			//ComputerPlusFunctions.UpdateCallStatus(CalloutID, ComputerPlus.ECallStatus.At_Scene);
 		}
 
 		protected void AddPedToCallout(PedBase p)
 		{
 			if (Common.IsComputerPlusRunning()) {
 				if (p.Type != PedType.Cop) {
-					ComputerPlusFunctions.AddPedToCallout(CalloutID, p);
+					//ComputerPlusFunctions.AddPedToCallout(CalloutID, p);
 				}
 			}
 		}
@@ -398,7 +358,7 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts
 		protected void AddVehicleToCallout(Vehicles.Vehicle v)
 		{
 			if (Common.IsComputerPlusRunning()) {
-				ComputerPlusFunctions.AddVehicleToCallout(CalloutID, v);
+				//ComputerPlusFunctions.AddVehicleToCallout(CalloutID, v);
 			}
 		}
 
@@ -499,26 +459,6 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts
 			Vehicles.Clear();
 
 			CalloutState = CalloutState.Completed;
-
-			if (Common.IsComputerPlusRunning()) {
-				if (mAssignedToAI == false) {
-					if (CalloutState == CalloutState.Created | CalloutState == CalloutState.Dispatched | CalloutState == CalloutState.UnitResponding) {
-						CADCancel();
-					} else {
-						CADConclude();
-					}
-				}
-			}
-		}
-
-		private void CADConclude()
-		{
-			ComputerPlusFunctions.ConcludeCallout(CalloutID);
-		}
-
-		private void CADCancel()
-		{
-			ComputerPlusFunctions.CancelCallout(CalloutID);
 		}
 
         public void CreateBlip()

@@ -554,24 +554,5 @@ namespace Stealth.Plugins.Code3Callouts
                 }
             }
         }
-
-        internal static void MakePedImmuneToTrafficEvents(Ped p)
-        {
-            try
-            {
-                if (Common.IsTrafficPolicerRunning())
-                {
-                    if (p != null && p.Exists())
-                    {
-                        TrafficPolicerFunctions.MakePedImmuneToAmbientEvents(p);
-                    }
-                }
-            }
-            catch (Exception ex)
-            {
-                Logger.LogVerboseDebug("Error making ped immune to Traffic Policer events -- " + ex.ToString());
-            }
-        }
-
     }
 }

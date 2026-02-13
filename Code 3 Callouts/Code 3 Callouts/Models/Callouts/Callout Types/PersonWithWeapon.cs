@@ -18,7 +18,7 @@ using System.Drawing;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Person with a Firearm", CalloutProbability.Low)]
+    [CalloutInfo("3.Person with a Firearm", CalloutProbability.Low)]
     internal class PersonWithWeapon : CalloutBase
 	{
 

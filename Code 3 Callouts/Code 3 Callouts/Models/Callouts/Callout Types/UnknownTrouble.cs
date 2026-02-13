@@ -19,7 +19,7 @@ using System.Linq;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Unknown Trouble", CalloutProbability.Medium)]
+    [CalloutInfo("3.Unknown Trouble", CalloutProbability.Medium)]
     internal class UnknownTrouble : CalloutBase
 	{
 

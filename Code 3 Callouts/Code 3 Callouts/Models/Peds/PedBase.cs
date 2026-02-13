@@ -64,10 +64,6 @@ namespace Stealth.Plugins.Code3Callouts.Models.Peds
 			OriginalSpawnPoint = this.Position;
 			//SpeechIndex = -1
 			SpeechLines = new List<string>();
-
-			if (Common.IsTrafficPolicerRunning()) {
-				Driver.MakePedImmuneToTrafficEvents(this);
-			}
 		}
 
 		public override void Dismiss()
@@ -229,13 +225,9 @@ namespace Stealth.Plugins.Code3Callouts.Models.Peds
 
         public void SetIsDrunk(bool pValue)
 		{
-			try {
-				if (Common.IsTrafficPolicerRunning()) {
-					Logger.LogTrivialDebug("Traffic Policer running; setting ped as drunk");
-					SetBACDrunk(pValue);
-				} else {
-					Logger.LogTrivialDebug("Traffic Policer not running; not setting ped as drunk");
-				}
+			try 
+			{ 
+				Logger.LogTrivialDebug("Traffic Policer not running; not setting ped as drunk");
 
 				if (pValue == true) {
                     //Rage.Native.NativeFunction.CallByName("SET_PED_IS_DRUNK", typeof(Object), Me, pValue)
@@ -244,15 +236,6 @@ namespace Stealth.Plugins.Code3Callouts.Models.Peds
 				}
 			} catch (Exception ex) {
 				Logger.LogVerboseDebug(string.Format("Error setting Ped.Drunk({0}) -- {1}", pValue, ex.Message));
-			}
-		}
-
-		private void SetBACDrunk(bool pValue)
-		{
-			if (pValue == true) {
-				TrafficPolicerFunctions.SetPedAlcoholLevel(this, TrafficPolicerFunctions.GetRandomOverTheLimitAlcoholLevel());
-			} else {
-				TrafficPolicerFunctions.SetPedAlcoholLevel(this, TrafficPolicerFunctions.GetRandomUnderTheLimitAlcoholLevel());
 			}
 		}
 

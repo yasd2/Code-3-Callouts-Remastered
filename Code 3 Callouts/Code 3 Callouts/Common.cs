@@ -21,7 +21,7 @@ using LSPD_First_Response.Engine.Scripting.Entities;
 
 namespace Stealth.Plugins.Code3Callouts
 {
-    internal static class Common
+    internal static class Common //
     {
         internal const string cDLLPath = @"Plugins\LSPDFR\Code 3 Callouts.dll";
 
@@ -213,7 +213,9 @@ namespace Stealth.Plugins.Code3Callouts
 
         internal static bool PreloadChecks()
         {
-            return IsRPHVersionRecentEnough() && IsLSPDFRVersionRecentEnough() && IsCommonDLLValid() && CheckRAGENativeUIVersion();
+            //return IsRPHVersionRecentEnough() && IsLSPDFRVersionRecentEnough() && IsCommonDLLValid() && CheckRAGENativeUIVersion();
+            Logger.LogTrivial("Requirements RPH, LSPDFR, CommonDLL & RNUI are skipped.");
+            return true;
         }
 
         internal static bool IsCommonDLLValid()
@@ -369,7 +371,7 @@ namespace Stealth.Plugins.Code3Callouts
         {
             if(unitType == LSPD_First_Response.EBackupUnitType.Ambulance) {
                 if (Common.IsBetterEMSRunning()) {
-                    BetterEMSFunctions.RequestBackup(destPoint, unitCount);
+                    //BetterEMSFunctions.RequestBackup(destPoint, unitCount);
                 }
 
                 else {

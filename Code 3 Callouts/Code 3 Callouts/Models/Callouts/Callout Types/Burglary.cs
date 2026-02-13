@@ -20,7 +20,7 @@ using System.Linq;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Burglary In Progress", CalloutProbability.Medium)]
+    [CalloutInfo("3.Burglary In Progress", CalloutProbability.Medium)]
     internal class Burglary : CalloutBase
 	{
 

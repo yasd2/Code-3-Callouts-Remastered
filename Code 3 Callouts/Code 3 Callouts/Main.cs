@@ -18,7 +18,7 @@ namespace Stealth.Plugins.Code3Callouts
         {
         }
 
-        public override void Initialize()
+        public override void Initialize() 
         {
             AppDomain.CurrentDomain.AssemblyResolve += new ResolveEventHandler((sender, e) => LSPDFRResolveEventHandler(sender, e));
             Functions.OnOnDutyStateChanged += Functions_OnOnDutyStateChanged;
@@ -94,10 +94,10 @@ namespace Stealth.Plugins.Code3Callouts
                     Logger.LogTrivial(initMsg);
 
                     string mTitle = "CODE 3 CALLOUTS";
-                    string mSubtitle = "~b~Developed By Stealth22";
+                    string mSubtitle = "~b~Developed By Stealth22, remastered by Yasd";
                     Game.DisplayNotification("web_lossantospolicedept", "web_lossantospolicedept", mTitle, mSubtitle, initMsg2);
 
-                    Common.CheckForUpdates();
+                    //Common.CheckForUpdates();
 
                 }, "StartPlugin");
             }

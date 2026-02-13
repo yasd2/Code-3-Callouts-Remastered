@@ -15,7 +15,7 @@ using static Stealth.Plugins.Code3Callouts.Common;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Impaired Driver", CalloutProbability.Medium)]
+    [CalloutInfo("3.Impaired Driver", CalloutProbability.Medium)]
     internal class ImpairedDriver : CalloutBase
 	{
 
@@ -208,7 +208,7 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 		private void CADAtScene()
 		{
 			if (Common.IsComputerPlusRunning()) {
-				ComputerPlusFunctions.UpdateCallStatus(CalloutID, ComputerPlus.ECallStatus.At_Scene);
+				//ComputerPlusFunctions.UpdateCallStatus(CalloutID, ComputerPlus.ECallStatus.At_Scene);
 			}
 		}
 

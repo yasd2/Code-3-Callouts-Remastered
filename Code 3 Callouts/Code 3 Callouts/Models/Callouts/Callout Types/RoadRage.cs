@@ -16,7 +16,7 @@ using System;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 {
-    [CalloutInfo("Road Rage", CalloutProbability.Medium)]
+    [CalloutInfo("3.Road Rage", CalloutProbability.Medium)]
 	internal class RoadRage : CalloutBase
 	{
 
@@ -245,10 +245,6 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 		{
 			//MyBase.OnArrivalAtScene()
 
-			if (Common.IsComputerPlusRunning()) {
-				CADAtScene();
-			}
-
 			GameFiber.StartNew(() =>
 			{
 				GameFiber.Sleep(4000);
@@ -260,12 +256,6 @@ namespace Stealth.Plugins.Code3Callouts.Models.Callouts.CalloutTypes
 			});
 		}
 
-		private void CADAtScene()
-		{
-			if (Common.IsComputerPlusRunning()) {
-				ComputerPlusFunctions.UpdateCallStatus(CalloutID, ComputerPlus.ECallStatus.At_Scene);
-			}
-		}
 
 		public override void Process()
 		{
