@@ -214,13 +214,13 @@ namespace Stealth.Plugins.Code3Callouts.Models.Peds
 
         internal void SetDrunkRandom()
 		{
-			if (Common.IsTrafficPolicerRunning()) {
+			//if (Common.IsTrafficPolicerRunning()) {
 				if (Common.gRandom.Next(2) == 0) {
 					SetIsDrunk(false);
 				} else {
 					SetIsDrunk(true);
 				}
-			}
+			//}
 		}
 
         public void SetIsDrunk(bool pValue)
@@ -233,6 +233,8 @@ namespace Stealth.Plugins.Code3Callouts.Models.Peds
                     //Rage.Native.NativeFunction.CallByName("SET_PED_IS_DRUNK", typeof(Object), Me, pValue)
                     //Rage.Native.NativeFunction.CallByName(Of Uinteger)("SET_PED_IS_DRUNK", Me, pValue)
                     Stealth.Common.Natives.Peds.SetPedIsDrunk(this, pValue);
+					PR.SetDrunk(this);
+					STP.DrunkSTP(this);
 				}
 			} catch (Exception ex) {
 				Logger.LogVerboseDebug(string.Format("Error setting Ped.Drunk({0}) -- {1}", pValue, ex.Message));

@@ -87,6 +87,8 @@ namespace Stealth.Plugins.Code3Callouts
                     GameFiber.Sleep(2000);
 
                     Common.Init();
+                    Common.IsPRInstalledOnStartup();
+                    Common.IsSTPInstalledOnStartup();
 
                     string initMsg = string.Format("Loaded {0} v{1}.{2}.{3}", Common.VersionInfo.ProductName, Common.Version.Major, Common.Version.Minor, Common.Version.Build); //, Common.Version.Revision
                     string initMsg2 = string.Format("Loaded ~b~v{0}.{1}.{2}", Common.Version.Major, Common.Version.Minor, Common.Version.Build); //, Common.Version.Revision

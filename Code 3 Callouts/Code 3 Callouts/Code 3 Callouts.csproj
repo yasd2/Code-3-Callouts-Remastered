@@ -102,6 +102,9 @@
     <DefineConstants>BETA</DefineConstants>
   </PropertyGroup>
   <ItemGroup>
+    <Reference Include="CommonDataFramework, Version=1.0.0.8, Culture=neutral, processorArchitecture=AMD64">
+      <HintPath>..\packages\CommonDataFramework.1.0.0.8\lib\net48\CommonDataFramework.dll</HintPath>
+    </Reference>
     <Reference Include="CustomBackupLocations">
       <HintPath>..\..\DLLs\CustomBackupLocations.dll</HintPath>
     </Reference>
@@ -109,6 +112,9 @@
       <HintPath>..\..\..\..\yasd2\MCCallouts-Ko-fi\References\LSPD First Response.dll</HintPath>
     </Reference>
     <Reference Include="Microsoft.CSharp" />
+    <Reference Include="PolicingRedefined">
+      <HintPath>..\..\..\..\yasd2\MCCallouts-Ko-fi\References\PolicingRedefined.dll</HintPath>
+    </Reference>
     <Reference Include="RAGENativeUI, Version=1.9.3.0, Culture=neutral, processorArchitecture=AMD64">
       <HintPath>..\packages\RAGENativeUI.1.9.3\lib\net472\RAGENativeUI.dll</HintPath>
     </Reference>
@@ -118,6 +124,9 @@
     <Reference Include="Stealth.Common, Version=2.0.6722.34213, Culture=neutral, processorArchitecture=AMD64">
       <SpecificVersion>False</SpecificVersion>
       <HintPath>..\..\..\stealth-common\Stealth.Common\bin\x64\Debug\Stealth.Common.dll</HintPath>
+    </Reference>
+    <Reference Include="StopThePed">
+      <HintPath>..\..\..\..\yasd2\MCCallouts-Ko-fi\References\StopThePed.dll</HintPath>
     </Reference>
     <Reference Include="System" />
     <Reference Include="System.Data" />
@@ -184,7 +193,9 @@
     <Compile Include="Util\Extensions\EnumExtensions.cs" />
     <Compile Include="Util\Extensions\PedExtensions.cs" />
     <Compile Include="Util\Logger.cs" />
+    <Compile Include="Util\PR.cs" />
     <Compile Include="Util\Radio.cs" />
+    <Compile Include="Util\STP.cs" />
   </ItemGroup>
   <ItemGroup>
     <Content Include="Police Scanner\Code 3 Audio\DISPATCH\ATTENTION\DISPATCH_CALLING_UNIT.wav">

@@ -71,6 +71,10 @@ namespace Stealth.Plugins.Code3Callouts
 
         internal static Random gRandom = new Random();
 
+        internal static bool IsPRInstalled { get; set; }
+
+        internal static bool IsSTPInstalled { get; set; }
+
         internal static void Init()
         {
             Logger.LogTrivial(string.Format("Loading {0}...", mVersionInfo.ProductName));
@@ -214,8 +218,41 @@ namespace Stealth.Plugins.Code3Callouts
         internal static bool PreloadChecks()
         {
             //return IsRPHVersionRecentEnough() && IsLSPDFRVersionRecentEnough() && IsCommonDLLValid() && CheckRAGENativeUIVersion();
-            Logger.LogTrivial("Requirements RPH, LSPDFR, CommonDLL & RNUI are skipped.");
-            return true;
+            //Logger.LogTrivial("Requirements RPH, LSPDFR, CommonDLL & RNUI are skipped.");
+            //return true;
+            return IsCommonDLLValid() && CheckRAGENativeUIVersion();
+        }
+
+        internal static bool IsPRInstalledOnStartup()
+        {
+            bool isInstalled = System.IO.File.Exists(@"Plugins\LSPDFR\PolicingRedefined.dll") && System.IO.File.Exists(@"Plugins\LSPDFR\CommonDataFramework.dll");
+            if (isInstalled)
+            {
+                Logger.LogTrivial("PolicingRedefined && CommonDataFramework are installed :)");
+                Common.IsPRInstalled = true;
+                return true;
+            }
+            else
+            {
+                Common.IsPRInstalled = false;
+                return false;
+            }
+        }
+
+        internal static bool IsSTPInstalledOnStartup()
+        {
+            bool isInstalled = System.IO.File.Exists(@"Plugins\LSPDFR\StopThePed.dll");
+            if (isInstalled)
+            {
+                Logger.LogTrivial("StopThePed is installed :)");
+                Common.IsSTPInstalled = true;
+                return true;
+            }
+            else
+            {
+                Common.IsSTPInstalled = false;
+                return false;
+            }
         }
 
         internal static bool IsCommonDLLValid()

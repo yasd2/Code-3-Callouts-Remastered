@@ -31,7 +31,8 @@ namespace Stealth.Plugins.Code3Callouts.Models.Vehicles
 			_Colors = new VehicleColor();
 			_Colors.PrimaryColor = EPaint.Unknown;
 			_Colors.SecondaryColor = EPaint.Unknown;
-		}
+			this.SetRandomLicensePlate();
+        }
 
         public void FillColorValues()
 		{

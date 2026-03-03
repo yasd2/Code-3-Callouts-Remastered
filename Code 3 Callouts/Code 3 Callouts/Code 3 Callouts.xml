@@ -9,5 +9,58 @@
             When to set the vehicle alarm state back to false.
             </summary>
         </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.SetWanted(Rage.Ped,System.Boolean)">
+            <summary>
+            Sets the ped's wanted status if Policing Redefined is installed, not synced with LSPDFR yet (May 2025, v0.0.2B).
+            </summary>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.RandomPedItems(Rage.Ped)">
+            <summary>
+             give rand ped items
+            </summary>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.GivePistolItem(Rage.Ped)">
+            <summary>
+             gives the ped a pistol via PR search
+            </summary>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.SetDrunk(Rage.Ped,Stealth.Plugins.Code3Callouts.Util.PR.EDrunkLevel,System.Boolean)">
+            <summary>
+            
+            </summary>
+            <param name="ped"></param>
+            <param name="drunkLevel"></param>
+            <param name="setWalkstyle">better set to false if the suspect should do a task afterwards</param>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.SetHigh(Rage.Ped,Stealth.Plugins.Code3Callouts.Util.PR.EDrugType)">
+            <summary>
+            Set the ped high on the chosen drug.
+            </summary>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.SetHigh(Rage.Ped)">
+            <summary>
+            Set the ped high on a random drug.
+            </summary>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.RandomVehicleItems(Rage.Vehicle)">
+            <summary>
+            give rand vehicle items
+            </summary>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.SetExpiredLicense(Rage.Ped,System.Boolean)">
+            <summary>
+            expired license
+            </summary>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.SetExpiredInsurance(Rage.Vehicle,System.Boolean)">
+            <summary>
+             expired insurance
+            </summary>
+        </member>
+        <member name="M:Stealth.Plugins.Code3Callouts.Util.PR.SetExpiredRegistration(Rage.Vehicle,System.Boolean)">
+            <summary>
+            expired registration
+            </summary>
+        </member>
     </members>
 </doc>

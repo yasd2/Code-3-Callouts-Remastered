@@ -10,9 +10,9 @@ namespace Stealth.Plugins.Code3Callouts
     {
         internal const int LCPDFRDownloadID = 8082;
 
-        internal const string ReqCommonVersion = "2.0.6685.38422";
+        internal const string ReqCommonVersion = "2.1.0.0";
         internal const string ReqRPHVersion = "0.62.1216.14731";
         internal const string ReqLSPDFRVersion = "0.4.39.22580";
-        internal const string ReqRNUIVersion = "1.5.1.0";
+        internal const string ReqRNUIVersion = "1.9.3.0";
     }
 }

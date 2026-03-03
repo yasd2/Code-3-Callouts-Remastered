@@ -1,6 +1,7 @@
 ﻿using Rage;
 using Stealth.Common.Models;
 using Stealth.Common.Natives;
+using System;
 
 namespace Stealth.Plugins.Code3Callouts.Models.Vehicles
 {
@@ -20,6 +21,29 @@ namespace Stealth.Plugins.Code3Callouts.Models.Vehicles
                 );
 		}
 
-	}
+        internal static string SetRandomLicensePlate(this Vehicle vehicle)
+        {
+            string numbers = "0123456789";
+            string letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+            string plate = "";
+
+            // First 2 digits
+            for (int i = 0; i < 2; i++)
+                plate += numbers[MathHelper.GetRandomInteger(numbers.Length)];
+
+            // Middle 3 letters
+            for (int i = 0; i < 3; i++)
+                plate += letters[MathHelper.GetRandomInteger(letters.Length)];
+
+            // Last 3 digits
+            for (int i = 0; i < 3; i++)
+                plate += numbers[MathHelper.GetRandomInteger(numbers.Length)];
+
+            vehicle.LicensePlate = plate;
+            return plate;
+        }
+
+    }
 
 }
